@@ -2,6 +2,8 @@
 
 This optional example presents a controller named `SAT0` or `SAT1` as `SATA`. If your goal is to recover missing drives, first diagnose the controller and driver. A display name alone cannot restore access to a disk.
 
+The [SSDT-SATA.zip (SSDT-SATA)](https://github.com/kaoskinkae/SSDT-SATA/releases/tag/SSDT-SATA) release includes the DSL source and compiled AML. Start with the source so you can compare the paths before loading anything.
+
 ## Match the firmware
 
 Open your DSDT in MaciASL and search for `SAT`. Record the full path, including the parent PCI bus. Match each external reference and scope in the example to your own tables. Check for an existing `SATA` device and any existing `_STA` methods before adding definitions.
