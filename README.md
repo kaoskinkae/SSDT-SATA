@@ -1,59 +1,31 @@
-# SSDT-SATA
+# SSDT-SATA · Renaming a SATA controller in macOS
 
-## **Renaming Devices Using SSDT**
+This optional example presents a controller named `SAT0` or `SAT1` as `SATA`. If your goal is to recover missing drives, first diagnose the controller and driver. A display name alone cannot restore access to a disk.
 
-Whenever possible, using SSDT to rename devices is preferred over binary renaming, as it allows for a macOS-wide approach, which is otherwise impossible since OpenCore applies binary renaming system-wide (unlike Clover). In this section, we discuss how to achieve this and when to use each method.
+## Match the firmware
 
-### Patching Principle
+Open your DSDT in MaciASL and search for `SAT`. Record the full path, including the parent PCI bus. Match each external reference and scope in the example to your own tables. Check for an existing `SATA` device and any existing `_STA` methods before adding definitions.
 
-The SSDT for renaming a device must meet the following conditions to work:
+## How the example works
 
-  Scope a device (DeviceObj) in the DSDT at the specific location(s) (PCI path) defined in the "External" section of the SSDT.
+The Darwin-specific branch hides the original device with a status of `Zero` and exposes the replacement with `0x0F`. Review the non-Darwin branch as well if you boot other systems through OpenCore.
 
-PCI0/PCII in DSDT by MaciASL 
+## Verify the change
 
-![Captura de pantalla 2025-04-24 a las 11 15 38](https://github.com/user-attachments/assets/96ed2781-c61d-499d-a685-7e50b11d20db)
+1. Save a working EFI on a separate bootable drive. Record the attached disks before testing.
+2. Compile the adapted source as `SSDT-SATA.aml`. Copy it to `EFI/OC/ACPI/` on the test EFI and enable it under **ACPI → Add**.
+3. Boot macOS and compare the controller path in IORegistryExplorer with the PCIe entry in Hackintool. Confirm every original disk is present. If any are missing, revert to the backup.
 
+## Screenshots
 
-*  If the loaded kernel is "Darwin" (the macOS kernel), do the following:
+![Screenshot](https://github.com/user-attachments/assets/96ed2781-c61d-499d-a685-7e50b11d20db)
 
-*  Disable device X (set the _STA method = Zero) and enable device Y (set the _STA method = 0x0F).
+![Screenshot](https://github.com/user-attachments/assets/c0680600-786f-4232-923b-bc326d7df99e)
 
+![Screenshot](https://github.com/user-attachments/assets/03ed820c-5395-45dd-b67e-6de3c7d687ad)
 
-*NOTE: For each scope expression you use, there must be a corresponding external reference. See the examples.*
+![Screenshot](https://github.com/user-attachments/assets/fdbf3a17-c51b-483b-b2da-0896178aa1f0)
 
-Renaming the SATA controller from (SAT1 or SAT0) to SATA
+![Screenshot](https://github.com/user-attachments/assets/0eba83c5-5d7b-4c40-86c8-1c166f40a054)
 
-Renaming (SAT1 or SAT0) to SATA is not mandatory (it's purely cosmetic).
-
-
-![Captura de pantalla 2025-04-24 a las 9 36 05](https://github.com/user-attachments/assets/c0680600-786f-4232-923b-bc326d7df99e)
-
-
-
-
-### Testing and Verification
-
-Make sure you have a working backup of your EFI folder on a flash drive, always commenting out any changes you make.
-
-Export the SSDT as an .aml file (SSDT-SATA.aml)
-
-Add it to /EFI/OC/ACPI and to config.plist.
-
-
-### Save and reboot.
-
-Check that it appears changed in Hackintool under the PCIe section and in IORegistriExplore. If you are not present in our DSDT, you can verify this by opening MaciASL and searching for “SAT”.
-
-![Captura de pantalla 2025-04-24 a las 11 07 17](https://github.com/user-attachments/assets/03ed820c-5395-45dd-b67e-6de3c7d687ad)
-
-
-![Captura de pantalla 2025-04-24 a las 9 31 13](https://github.com/user-attachments/assets/fdbf3a17-c51b-483b-b2da-0896178aa1f0)
-
-![Captura de pantalla 2025-04-24 a las 11 05 34](https://github.com/user-attachments/assets/0eba83c5-5d7b-4c40-86c8-1c166f40a054)
-
-
-
-Credits and Resources
-
-Dortania for Rename-SSDT
+Credit to Dortania for the Rename-SSDT approach.
