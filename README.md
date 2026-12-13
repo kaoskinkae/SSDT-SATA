@@ -1,5 +1,9 @@
 # SSDT-SATA · Renaming a SATA controller in macOS
 
+> **Original work and credits**
+>
+> **[Dortania](https://dortania.github.io/Getting-Started-With-ACPI/)** is credited for the Rename-SSDT approach in the [original acknowledgment](./License). This guide applies that approach to SATA controller naming.
+
 This optional example presents a controller named `SAT0` or `SAT1` as `SATA`. If your goal is to recover missing drives, first diagnose the controller and driver. A display name alone cannot restore access to a disk.
 
 The [SSDT-SATA.zip (SSDT-SATA)](https://github.com/kaoskinkae/SSDT-SATA/releases/tag/SSDT-SATA) release includes the DSL source and compiled AML. Start with the source so you can compare the paths before loading anything.
@@ -30,4 +34,4 @@ The Darwin-specific branch hides the original device with a status of `Zero` and
 
 ![Screenshot](https://github.com/user-attachments/assets/0eba83c5-5d7b-4c40-86c8-1c166f40a054)
 
-Credit to Dortania for the Rename-SSDT approach.
+[Verify the ZIP checksum](https://github.com/kaoskinkae/kaoskinkae/blob/main/CHECKSUMS.md#ssdt-sata) · [Creator directory](https://github.com/kaoskinkae/kaoskinkae/blob/main/CREDITS.md)
