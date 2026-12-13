@@ -4,9 +4,15 @@
 >
 > **[Dortania](https://dortania.github.io/Getting-Started-With-ACPI/)** is credited for the Rename-SSDT approach in the [original acknowledgment](./License). This guide applies that approach to SATA controller naming.
 
+[![focus · SAT0](https://img.shields.io/badge/focus-SAT0-166b72?style=flat)](https://github.com/kaoskinkae/SSDT-SATA/releases) [![GitHub release downloads](https://img.shields.io/github/downloads/kaoskinkae/SSDT-SATA/total?label=downloads&color=385878)](https://github.com/kaoskinkae/SSDT-SATA/releases)
+
 This optional example presents a controller named `SAT0` or `SAT1` as `SATA`. If your goal is to recover missing drives, first diagnose the controller and driver. A display name alone cannot restore access to a disk.
 
 The [SSDT-SATA.zip (SSDT-SATA)](https://github.com/kaoskinkae/SSDT-SATA/releases/tag/SSDT-SATA) release includes the DSL source and compiled AML. Start with the source so you can compare the paths before loading anything.
+
+## What the archive contains
+
+The supplied source targets `\_SB.PCI0.SAT0` and creates `SATA` at `_ADR = 0x00170000` (device 23, function 0). A SAT1 controller needs an adapted source. With iASL 20200925 the bundled DSL compiled to a byte-for-byte match for the bundled AML. That checks the package, not the target machine.
 
 ## Match the firmware
 
